@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JASTEB BY KENZIE</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: url('background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:-1;
+}
+
+.container {
+  max-width:500px;
+  margin:auto;
+  background:rgba(0,0,0,0.5);
+  padding:20px;
+  border-radius:15px;
+}
+
+h1 {color:#00ffd5;}
+
+.btn {
+  display:block;
+  margin:10px 0;
+  padding:12px;
+  border-radius:10px;
+  color:white;
+  background:#00c6ff;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover {background:#0072ff;}
+
+.row {display:flex;gap:10px;}
+.row .btn {flex:1;}
+
+input, select {
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+}
+
+.popup {
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content {
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  max-width:500px;
+  width:100%;
+  text-align:left;
+  max-height:80vh;
+  overflow:auto;
+}
+
+.close {color:red;cursor:pointer;float:right}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🔊 JASTEB BY KENZIE 👾</h1>
+  <p>✨ Auto Gacor • Trusted • Fast Response ✨</p>
+
+  <a class="btn" href="#">📢 Grup JB (Coming Soon)</a>
+  <a class="btn" href="#">📡 Saluran Testimoni (Coming Soon)</a>
+  <a class="btn" href="https://wa.me/6283188194825">📲 Chat WhatsApp</a>
+  <a class="btn" href="https://tiktok.com/@kenzieakunkedua1">🎵 TikTok</a>
+
+  <div class="row">
+    <button class="btn" onclick="openPopup()">📋 List Jasteb</button>
+    <button class="btn" onclick="openUpdate()">🚧 Update V1</button>
+  </div>
+
+  <h3>🛒 AUTO ORDER</h3>
+  <input type="text" id="nama" placeholder="Nama kamu">
+
+  <select id="paket">
+    <option value="1K - 50">1K - 50</option>
+    <option value="2K - 100">2K - 100</option>
+    <option value="3K - 160">3K - 160</option>
+    <option value="5K - 300">5K - 300</option>
+    <option value="10K - 700">10K - 700</option>
+    <option value="20K - 1400">20K - 1400</option>
+  </select>
+
+  <button class="btn" onclick="orderWA()">🚀 Order Sekarang</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">✖</span>
+<pre>
+🔊 JASTEB BY KENZIE 👾
+✨ Auto Gacor • Trusted • Fast Response ✨
+</pre>
+  </div>
+</div>
+
+<div class="popup" id="popupUpdate">
+  <div class="popup-content">
+    <span class="close" onclick="closeUpdate()">✖</span>
+<pre>
+UPDATE V1 ( COMING SOON )
+
+PROSES WEB KENZZ JASTEB
+</pre>
+
+<div style="background:#333;border-radius:10px;overflow:hidden;">
+  <div style="width:50%;background:#00ffd5;padding:10px;text-align:center;">50%</div>
+</div>
+
+  </div>
+</div>
+
+<script>
+function openPopup(){document.getElementById("popup").style.display="flex"}
+function closePopup(){document.getElementById("popup").style.display="none"}
+
+function openUpdate(){document.getElementById("popupUpdate").style.display="flex"}
+function closeUpdate(){document.getElementById("popupUpdate").style.display="none"}
+
+function orderWA(){
+  var nama = document.getElementById("nama").value;
+  var paket = document.getElementById("paket").value;
+
+  var text = `Halo bang, saya mau order JASTEB%0A
+Nama: ${nama}%0APaket: ${paket}%0A
+Siap transfer 🙏`;
+
+  window.open(`https://wa.me/6283188194825?text=${text}`,'_blank');
+}
+</script>
+
+</body>
+</html>
